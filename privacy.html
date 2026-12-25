@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy on this website | Control Board</title>
+<meta name="description" content="What this website collects, which is nothing that identifies you.">
+<meta property="og:title" content="Privacy on this website | Control Board">
+<meta property="og:description" content="What this website collects, which is nothing that identifies you.">
+<meta property="og:type" content="website">
+<style>
+/* Control Board website. One stylesheet, no framework, nothing loaded from other sites. */
+
+:root{color-scheme:light;--sun:#ffc72c;--sun-deep:#f3ae0f;--sun-pale:#fff2c9;--ink:#15202b;--ink-2:#46525e;--line:#d8dee3;--paper:#fff;--mist:#f2f4f5;--sky:#c4e5f1;--blue:#145da0;--red:#d93a22;--red-deep:#b62c17;--green:#1b7a4b;--green-pale:#dcf1e5;--red-pale:#fde4df;--blue-pale:#e0edf8;--gap:clamp(20px,3vw,40px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.06;font-stretch:112%;font-weight:800;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,56px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:21px;line-height:1.2;font-weight:750;letter-spacing:0}
+p{margin:0;max-width:66ch;text-wrap:pretty}ul,ol,dl,dd,figure,fieldset{margin:0;padding:0;border:0}
+a{color:var(--blue);text-underline-offset:3px}img,svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:12px;background:#fff;padding:10px 16px;z-index:9}
+.wrap{width:min(1200px,100%);margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+.band{padding-block:clamp(52px,7vw,96px)}.band.tight{padding-block:clamp(32px,4vw,56px)}
+.sun{background:var(--sun)}.mist{background:var(--mist)}.ink{background:var(--ink);color:#fff}.ink a:not(.btn){color:#fff}.ink .soft{color:#c3ccd4}
+.lead{font-size:clamp(18px,1.7vw,21px);line-height:1.5}.soft{color:var(--ink-2)}.small{font-size:15px}.sun .soft{color:#3d3a26}
+.stack>*+*{margin-top:18px}.stack>*+h2{margin-top:44px}.head{display:grid;gap:14px;margin-bottom:clamp(26px,3.5vw,44px)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;text-decoration:none;cursor:pointer;line-height:1.2;text-align:center}
+.btn:hover{background:#2a3946}.btn.line{background:transparent;color:var(--ink)}.btn.line:hover{background:rgba(21,32,43,.08)}
+.btn.sun-btn{background:var(--sun);border-color:var(--sun);color:var(--ink)}.btn.sun-btn:hover{background:#ffd45f}
+.btn.sm{min-height:44px;padding:8px 14px;font-size:15px}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* Header and footer */
+.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:6px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;color:var(--ink);text-decoration:none;font-weight:800;font-stretch:112%;font-size:19px}
+.brand svg{width:32px;height:32px;flex:none}.brand,.top nav a{white-space:nowrap}.top nav{display:flex;align-items:center;gap:2px}
+.top nav a:not(.btn){color:var(--ink);text-decoration:none;padding:11px 12px;font-weight:600;font-size:16px;border-radius:6px}.top nav a:not(.btn):hover{background:var(--mist)}
+.top nav a[aria-current=page]{box-shadow:inset 0 -3px var(--sun-deep);border-radius:0}.top nav .btn{margin-left:8px}
+.menu{display:none}
+footer{background:var(--ink);color:#fff;padding-block:52px 40px}footer .cols{display:grid;grid-template-columns:1.6fr minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:32px}
+footer a{color:#fff;text-decoration:none;display:inline-block;padding:7px 0}footer a:hover{text-decoration:underline}footer .brand{color:#fff;margin-bottom:12px}
+footer .soft{color:#c3ccd4;max-width:34ch}footer h2{font-size:16px;font-stretch:100%;letter-spacing:0;margin-bottom:6px;color:#c3ccd4;font-weight:600}footer ul{list-style:none}footer .fine{max-width:none;margin-top:36px;padding-top:20px;border-top:1px solid #35424e;color:#c3ccd4;font-size:15px}
+
+/* Hero */
+.hero{position:relative;overflow:clip;background:var(--sun);padding-top:clamp(34px,4.5vw,64px)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:start;position:relative;z-index:1}
+.hero .copy{display:grid;gap:20px;padding-top:8px}
+.kind{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.kind button{display:grid;align-content:end;gap:8px;background:transparent;border:3px solid transparent;border-radius:12px;padding:10px;cursor:pointer;text-align:left;font-weight:700;line-height:1.25}
+.kind svg{height:112px;width:100%;object-fit:contain}.kind button[aria-pressed=true]{background:var(--sun-pale);border-color:var(--ink)}.kind button[aria-pressed=false] svg{opacity:.62}.kind button:hover svg{opacity:1}
+.kind-label{font-weight:700}
+.skyline{position:absolute;left:0;right:0;bottom:0;width:100%;height:200px;z-index:0}
+.hero.home{padding-bottom:0}
+.kind.chips{display:flex;gap:4px;background:rgba(21,32,43,.14);padding:5px;border-radius:12px;max-width:480px}.chips button{flex:1;border:0;padding:12px 14px;min-height:50px;align-content:center;text-align:center;border-radius:8px}.kind.chips button[aria-pressed=true]{background:#fff}
+.street{position:relative;margin-top:-64px;height:230px}.parked{position:relative;z-index:1;display:flex;justify-content:flex-end;align-items:flex-end;gap:clamp(18px,4vw,56px);height:100%;padding-bottom:26px}.parked span{transition:opacity .25s}.parked svg{height:178px;width:auto}.parked [data-side=mobile] svg{height:158px;transform:translateY(12px)}.parked .off{opacity:.38}
+.hero.pic{padding-bottom:0}.hero.pic .grid{align-items:end}.hero.pic .copy{padding-bottom:clamp(34px,4.5vw,64px)}.hero.pic .art{padding-inline:4%}.hero.pic .art svg{width:100%;max-height:380px}
+
+/* The day board */
+.day{background:#fff;border-radius:14px;box-shadow:0 18px 0 -8px rgba(21,32,43,.14);overflow:hidden;border:3px solid var(--ink)}
+.day-top{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--ink);color:#fff;padding:11px 18px;font-weight:700}.day-top span:last-child{font-weight:500;color:#c3ccd4;font-size:15px}
+.hours{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.hours button{background:none;border:0;border-bottom:4px solid transparent;padding:12px 4px 9px;cursor:pointer;font-weight:650;font-size:15px;font-variant-numeric:tabular-nums}.hours button:hover{background:var(--mist)}.hours button[aria-selected=true]{border-color:var(--red);background:var(--sun-pale)}
+.scene{padding:20px;min-height:252px;display:grid;align-content:start;gap:14px}.scene h3{font-size:22px}
+.note-out,.note-in{border-radius:12px;padding:11px 15px;font-size:16px;line-height:1.45;max-width:88%;width:fit-content;justify-self:start}.note-in{background:var(--mist)}.note-out{background:var(--blue-pale);justify-self:end}.note-out b,.note-in b{display:block;font-size:14px;font-weight:600;color:var(--ink-2)}
+.figures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}.figures div{padding:13px 16px}.figures div+div{border-left:1px solid var(--line)}.figures dt{font-size:14px;color:var(--ink-2);line-height:1.25}.figures dd{font-size:24px;font-weight:800;font-stretch:108%;font-variant-numeric:tabular-nums}
+.changed{animation:pop .5s ease-out}@keyframes pop{0%{color:var(--red);transform:translateY(-5px)}100%{transform:none}}
+
+/* Tools list */
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.4vw,48px) var(--gap)}.tools li{list-style:none;display:grid;gap:9px;align-content:start}
+.icon{width:54px;height:54px;justify-self:start}.tools a{font-weight:650;justify-self:start;padding-block:6px}
+.plain{list-style:none;display:grid;gap:10px}.plain li{padding-left:30px;position:relative}.plain li::before{content:"";position:absolute;left:3px;top:.38em;width:14px;height:7px;border-left:3px solid var(--green);border-bottom:3px solid var(--green);transform:rotate(-45deg)}
+.plain.no li::before{border:0;height:3px;width:15px;top:.72em;background:var(--red);transform:none}
+.dots{padding-left:20px;display:grid;gap:10px}.know{background:var(--sun-pale);padding:14px 16px;border-radius:8px;font-size:16px;line-height:1.5}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap);align-items:start}.two.mid{align-items:center}
+
+/* The two kinds of business */
+.fork{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fork>div{padding:clamp(36px,5vw,72px) clamp(16px,5vw,72px) 0;display:grid;gap:16px;align-content:space-between}.fork .txt{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.fork svg{width:100%;height:clamp(170px,22vw,280px)}.fork .a{background:var(--sky)}.fork .b{background:var(--sun-pale)}
+
+/* Steps */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);counter-reset:s}.steps li{counter-increment:s;display:grid;gap:8px;align-content:start;border-top:4px solid var(--ink);padding-top:16px}.steps li::before{content:counter(s);font-weight:800;font-stretch:112%;font-size:34px;line-height:1}
+.time{list-style:none;display:grid}.time li{display:grid;grid-template-columns:minmax(130px,190px) minmax(0,1fr);gap:6px 32px;padding-block:22px;border-top:1px solid var(--line)}.time li:last-child{border-bottom:1px solid var(--line)}.time b{font-size:20px;font-stretch:108%;font-weight:800;line-height:1.25}.time div{display:grid;gap:6px}
+
+/* Prices */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff}
+.plan{padding:26px 24px;display:grid;gap:14px;align-content:start;grid-template-rows:auto auto auto 1fr auto}.plan+.plan{border-left:1px solid var(--line)}.plan h3{font-size:25px;font-weight:800;font-stretch:112%}
+.price{font-size:44px;font-weight:800;font-stretch:112%;line-height:1;font-variant-numeric:tabular-nums}.price small{font-size:16px;font-weight:500;font-stretch:100%}.plan .btn{width:100%}.plans+p{margin-top:20px}
+.build{border:3px solid var(--ink);border-radius:14px;margin-top:24px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);overflow:hidden;background:#fff}.build>div{padding:26px 24px;display:grid;gap:16px;align-content:start}.build .sum{background:var(--sun)}
+.ticks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:10px;padding:13px 14px;cursor:pointer;background:#fff;font-weight:650;line-height:1.3}.opt:hover{border-color:var(--ink-2)}.opt:has(:checked){border-color:var(--ink);background:var(--sun-pale)}.opt:has(:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+.opt input{width:22px;height:22px;margin:0;accent-color:var(--ink);flex:none}.opt small{display:block;font-weight:450;font-size:15px;color:var(--ink-2);margin-top:3px}.opt .p{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}thead th{border-bottom:3px solid var(--ink);font-weight:700}tbody th{font-weight:600}.mid-cols td,.mid-cols thead th:not(:first-child){text-align:center}.yes{color:var(--green);font-weight:700}.dash{color:var(--ink-2)}
+
+table+.know{margin-top:24px}
+
+/* Survey */
+.survey{display:grid;gap:44px;max-width:860px}.survey legend{font-size:24px;font-weight:800;font-stretch:108%;line-height:1.2;margin-bottom:16px;padding:0}.survey legend small{display:block;font-size:16px;font-weight:450;font-stretch:100%;color:var(--ink-2);margin-top:6px}
+.big{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.big .opt{display:grid;padding:20px;font-size:19px;gap:14px;position:relative}.big .opt svg{height:150px;width:100%}.big input{position:absolute;top:16px;left:16px}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.choices.five{grid-template-columns:repeat(2,minmax(0,1fr))}.choices.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* Demo */
+.demo{border:3px solid var(--ink);border-radius:14px;background:var(--mist);overflow:hidden}
+.demo-top{background:var(--ink);color:#fff;padding:12px 18px;display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;font-weight:700}.demo-top span:last-child{font-weight:500;color:#c3ccd4;font-size:15px}
+.tabs{position:relative;display:flex;gap:4px;overflow-x:auto;padding:8px;background:#fff;border-bottom:1px solid var(--line);scrollbar-width:thin}.tabs button{flex:none;min-height:44px;padding:8px 15px;background:none;border:0;border-radius:8px;font-weight:650;font-size:16px;cursor:pointer}.tabs button:hover{background:var(--mist)}.tabs button[aria-selected=true]{background:var(--sun)}
+.pane{padding:clamp(14px,2vw,24px);min-height:430px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}.card{background:#fff;border-radius:12px;padding:18px 20px;display:grid;gap:12px;align-content:start}
+.card h3,.card-title{font-size:19px;font-weight:750;line-height:1.2}.card.press{border:0;text-align:left;cursor:pointer;width:100%}.card.press:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.nums{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.nums dt,.nums .k{font-size:14px;color:var(--ink-2);display:block;font-weight:450}.nums dd,.nums .n{font-size:26px;font-weight:800;font-stretch:108%;line-height:1.15;font-variant-numeric:tabular-nums;display:block}
+.lines{list-style:none;display:grid}.lines li,.lines .li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:16px;font-weight:450}.lines .end{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:14px;font-weight:650;border-radius:6px;padding:3px 9px;background:var(--mist);white-space:nowrap}.tag.g{background:var(--green-pale);color:#0f5733}.tag.r{background:var(--red-pale);color:#8f1f0d}.tag.b{background:var(--blue-pale);color:#0d467a}.tag.y{background:var(--sun-pale);color:#5b4300}
+.linkish{background:none;border:0;padding:8px 0;color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.thread{display:grid;gap:8px}.say{display:flex;gap:8px}.say input,.field{flex:1;min-height:48px;border:2px solid #9aa5ae;border-radius:8px;padding:8px 12px;font-size:16px;background:#fff;width:100%}
+.slots{display:flex;flex-wrap:wrap;gap:8px}.slots button{min-height:48px;border:2px solid var(--ink);background:#fff;border-radius:8px;padding:8px 14px;font-weight:650;cursor:pointer}.slots button:hover:enabled{background:var(--sun-pale)}.slots button:disabled{border-color:var(--line);color:#606b75;text-decoration:line-through;cursor:default}
+.agenda{list-style:none;display:grid;gap:8px}.agenda li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;font-size:16px;align-items:start}.agenda time{font-weight:700;font-variant-numeric:tabular-nums;padding-top:9px}.agenda .slot{background:var(--sky);border-radius:8px;padding:9px 13px}.agenda .slot.new{background:var(--sun)}.agenda .slot small{display:block;color:#33414d;font-size:15px}.agenda .gap{border:2px dashed #9aa5ae;border-radius:8px;padding:5px 13px;color:var(--ink-2);font-size:15px}.agenda .free{color:var(--ink-2);padding:9px 0}
+.bars{display:grid;gap:10px}.bar{display:grid;grid-template-columns:minmax(84px,120px) minmax(0,1fr) 76px;gap:12px;align-items:center;font-size:16px}.bar i{display:block;justify-self:start;height:20px;background:var(--blue);border-radius:3px;min-width:3px}.bar i.r{background:var(--red)}.bar i.y{background:var(--sun-deep)}.bar i.g{background:var(--green)}.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.total{display:flex;justify-content:space-between;gap:12px;border-top:3px solid var(--ink);padding-top:12px;font-weight:800;font-size:21px}
+input[type=range]{width:100%;height:44px;accent-color:var(--ink);cursor:pointer}
+.phone{border:9px solid var(--ink);border-radius:30px;background:#fff;padding:20px 18px;max-width:320px;width:100%;margin-inline:auto;display:grid;gap:12px}
+.say-ok{font-size:16px;font-weight:600;min-height:1.5em}
+.try{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 22px;align-items:center;margin-bottom:20px}.try ol{list-style:none;display:flex;flex-wrap:wrap;gap:8px}.try button{min-height:44px;border:2px solid var(--ink);border-radius:8px;background:#fff;padding:8px 14px;font-weight:600;font-size:16px;cursor:pointer;text-align:left}.try button:hover{background:var(--sun-pale)}.try .done button{border-color:var(--green);background:var(--green-pale)}.try .done button::before{content:"Done: ";font-weight:750}
+.next{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;justify-content:space-between}
+
+/* Showroom */
+.room{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(24px,4vw,56px)}.side{position:sticky;top:92px;align-self:start;display:grid;gap:2px}.side a{color:var(--ink);text-decoration:none;font-weight:650;padding:10px 12px;border-radius:8px}.side a:hover{background:var(--mist)}
+.exhibit{display:grid;gap:22px;padding-bottom:clamp(48px,6vw,84px)}.exhibit header{display:grid;grid-template-columns:54px minmax(0,1fr);gap:6px 18px;align-items:center}.exhibit header p{grid-column:2}.exhibit .stage{border:3px solid var(--ink);border-radius:14px;background:var(--mist);padding:clamp(12px,2vw,22px)}
+
+/* Checkout */
+.order{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:clamp(24px,4vw,56px);align-items:start}.slip{grid-column:2;grid-row:1/3}.slip{border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff}.slip>div{padding:22px 24px;display:grid;gap:14px}.slip .due{background:var(--sun)}
+.sumline{display:flex;justify-content:space-between;gap:20px;align-items:baseline}.sumline b{font-variant-numeric:tabular-nums;white-space:nowrap}.sumline.bigone b{font-size:36px;font-stretch:112%;font-weight:800;line-height:1}
+.notice{border:3px solid var(--ink);border-radius:10px;padding:16px 18px;background:var(--sun-pale);display:grid;gap:8px}.field-row{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}.gapped{margin-bottom:8px}
+
+/* Locks */
+.locks{display:grid;gap:12px}.lock{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;border:2px solid var(--line);border-radius:10px;padding:16px 18px;background:#fff}.lock[data-state=held]{border-color:var(--green);background:var(--green-pale)}.lock[data-state=open]{border-style:dashed;border-color:var(--red)}.lock h3{flex:1 1 220px}.lock p{flex:1 1 100%;font-size:16px}
+.switch{display:inline-flex;gap:10px;align-items:center;min-height:44px;font-weight:600;font-size:16px;cursor:pointer}.switch input{width:22px;height:22px;accent-color:var(--ink);margin:0}
+
+/* Questions */
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:18px 40px 18px 0;font-weight:700;font-size:19px;line-height:1.3;list-style:none;position:relative}summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:8px;top:12px;font-size:28px;font-weight:500;line-height:1.2}details[open] summary::after{content:"\2013"}details>div{padding:0 0 22px;display:grid;gap:12px}
+.prose{display:grid;gap:18px;max-width:760px}.prose h2{font-size:27px;margin-top:16px}.prose ul{padding-left:22px;display:grid;gap:8px}
+
+@media(max-width:1000px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.room{grid-template-columns:minmax(0,1fr)}.side{position:static;display:flex;overflow-x:auto;padding-bottom:6px}.side a{flex:none;background:var(--mist)}}
+@media(max-width:900px){
+.menu{display:inline-flex;align-items:center;min-height:44px;background:none;border:2px solid var(--ink);border-radius:8px;padding:6px 14px;font-weight:700;cursor:pointer}
+.top nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:3px solid var(--ink);padding:10px 16px 18px;flex-direction:column;align-items:stretch}.top nav.open{display:flex}.top nav .btn{margin:8px 0 0}
+.order{grid-template:none/minmax(0,1fr)}.slip{grid-column:1;grid-row:auto}.hero .grid,.two,.build{grid-template-columns:minmax(0,1fr)}.hero.pic .copy{padding-bottom:0}.hero.pic .art{padding-inline:8%}.street{margin-top:26px;height:170px}.skyline{height:150px}.parked{justify-content:center;padding-bottom:18px}.parked svg{height:118px}.parked [data-side=mobile] svg{height:104px;transform:translateY(9px)}.two{row-gap:48px}
+.fork,.plans{grid-template-columns:minmax(0,1fr)}.plan{grid-template-rows:none}.plan+.plan{border-left:0;border-top:1px solid var(--line)}footer .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.choices.four{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-width:600px){
+.tools{gap:30px}.tools li{position:relative;padding-left:70px;gap:5px}.tools li>.icon{position:absolute;left:0;top:0}
+.tools,.steps,.ticks,.choices,.choices.five{grid-template-columns:minmax(0,1fr)}.big{gap:10px}.big .opt{padding:14px 12px;font-size:17px}.big .opt svg{height:92px;margin-top:26px}
+.time li{grid-template-columns:minmax(0,1fr)}.kind svg{height:84px}.scene{padding:16px;min-height:290px}.hours button{font-size:14px}.figures{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.figures div:nth-child(3){border-left:0}.figures div:nth-child(n+3){border-top:1px solid var(--line)}
+.try{grid-template-columns:minmax(0,1fr)}.try ol,.try li,.try button{width:100%}.btn.wide{width:100%}.demo-top span:last-child{width:100%}
+.stacked thead{display:none}.stacked tr{display:grid;grid-template-columns:minmax(0,1fr);padding-block:12px;border-bottom:1px solid var(--line)}.stacked th,.stacked td{border:0;padding:3px 0}
+.mid-cols th,.mid-cols td{padding:11px 5px;font-size:15px}.lines .end{margin-left:0}.agenda li{grid-template-columns:74px minmax(0,1fr)}.bar{grid-template-columns:78px minmax(0,1fr) 66px;gap:8px}
+footer .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+:root{--sun:#eef2fb;--sun-deep:#1d4ed8;--sun-pale:#e3eafc;--ink:#111827;--ink-2:#4b5563;--mist:#f5f6f9;--blue:#1d4ed8}
+body,button,input,select,textarea{font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important}
+h1,h2,h3,.price{font-stretch:100%!important;letter-spacing:-.02em}
+.art,.street,.skyline,.parked{display:none!important}
+.hero{padding-bottom:clamp(34px,5vw,72px)!important}.hero .grid{grid-template-columns:minmax(0,760px)!important;justify-content:center}.hero .copy{padding-bottom:0!important}
+.btn{border-radius:12px;background:#1d4ed8;border-color:#1d4ed8}.btn:hover{background:#1e40af}.btn.line{background:transparent;color:#111827;border-color:#cbd2dd}
+.btn.sun-btn,.btn.sun-btn:hover{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+</style>
+<script>
+document.documentElement.className = "js";
+
+</script>
+
+</head>
+<body data-page="privacy">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#ffc72c"/><path d="M7 8h8v7H7zM17 8h8v7h-8zM7 17h8v7H7z" fill="#15202b"/><path d="M17 17h8v7h-8z" fill="#d93a22"/></svg>Control Board</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="showroom.html">Showroom</a><a href="mobile.html">Mobile</a><a href="stationary.html">Fixed location</a><a href="security.html">Security</a><a href="questions.html">Questions</a><a class="btn sm" href="get-started.html">Get started</a></nav>
+</div></header>
+<main id="main">
+<section class="sun band tight"><div class="wrap stack"><h1>Privacy on this website</h1><p class="lead">Looking around costs you nothing, your details included.</p></div></section>
+<section class="band"><div class="wrap prose">
+<h2>What this website collects</h2><p>It sets no cookies, has no trackers and loads nothing from other companies. It doesn't ask for your name, email or phone number.</p>
+<h2>Your answers and the demo</h2><p>Your plan and survey answers travel in the page address, so the next page knows them. The demo runs inside your browser. What you type there is gone when you close the page.</p>
+<h2>What the server notes</h2><p>Like almost every web server, ours may write down the address a visit came from, the page and the time, so we can keep it running and stop abuse.</p>
+<h2>When you buy</h2><p>The app asks for your business name and email, and Stripe asks for your payment details on its own page. How your workspace's records are protected is on the <a href="security.html">security page</a>.</p>
+</div></section>
+
+</main>
+<footer><div class="wrap">
+<div class="cols">
+<div><a class="brand" href="index.html"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#ffc72c"/><path d="M7 8h8v7H7zM17 8h8v7h-8zM7 17h8v7H7z" fill="#15202b"/><path d="M17 17h8v7h-8z" fill="#d93a22"/></svg>Control Board</a><p class="soft">One board for businesses that work by the job, the visit or the appointment.</p></div>
+<div><h2>Look around</h2><ul><li><a href="showroom.html">Showroom</a></li><li><a href="mobile.html">For mobile businesses</a></li><li><a href="stationary.html">For fixed locations</a></li><li><a href="how-it-works.html">After you sign up</a></li></ul></div>
+<div><h2>Start</h2><ul><li><a href="get-started.html">Plans and prices</a></li><li><a href="survey.html">Tailor the demo</a></li><li><a href="demo.html">Open the demo</a></li></ul></div>
+<div><h2>Straight answers</h2><ul><li><a href="questions.html">Questions</a></li><li><a href="security.html">Security</a></li><li><a href="terms.html">Purchase terms</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+</div>
+<p class="fine">All people, businesses and numbers in the demo are made up. This website sets no cookies and has no trackers.</p>
+</div></footer>
+<script>
+// Made by build.mjs from site.config.json. Change that file, not this one.
+window.CB_CONFIG = {
+ "name": "Control Board",
+ "appUrl": "https://app.yourdomain.com",
+ "checkoutLive": false,
+ "refundRule": "major-bug",
+ "refundDays": 7,
+ "prepaidMonths": 3,
+ "plans": [
+  {
+   "key": "solo",
+   "name": "Solo",
+   "tagline": "One person running the whole business.",
+   "monthly": 79,
+   "people": 1,
+   "texts": 150,
+   "tools": [
+    "crm",
+    "bookingEngine",
+    "invoicingAndLedger"
+   ]
+  },
+  {
+   "key": "crew",
+   "name": "Crew",
+   "tagline": "You, plus people who help you get it done.",
+   "monthly": 129,
+   "people": 5,
+   "texts": 400,
+   "tools": [
+    "crm",
+    "bookingEngine",
+    "invoicingAndLedger",
+    "staffManagement",
+    "adControl"
+   ]
+  },
+  {
+   "key": "company",
+   "name": "Company",
+   "tagline": "A full team with schedules, hours and ads to manage.",
+   "monthly": 199,
+   "people": 15,
+   "texts": 1000,
+   "tools": [
+    "crm",
+    "bookingEngine",
+    "invoicingAndLedger",
+    "staffManagement",
+    "adControl",
+    "apiAccess"
+   ]
+  },
+  {
+   "key": "custom",
+   "name": "Build your own",
+   "tagline": "A base price, plus only the tools you want.",
+   "monthly": 59,
+   "people": 3,
+   "texts": 100,
+   "tools": []
+  }
+ ],
+ "toolPrices": {
+  "crm": 15,
+  "bookingEngine": 15,
+  "invoicingAndLedger": 20,
+  "staffManagement": 30,
+  "adControl": 35,
+  "apiAccess": 15
+ },
+ "tools": {
+  "crm": "Customers and leads",
+  "bookingEngine": "Booking and calendar",
+  "invoicingAndLedger": "Money",
+  "staffManagement": "Team",
+  "adControl": "Ads",
+  "apiAccess": "Website connection"
+ }
+};
+
+</script>
+<script>
+/* The demo. It lives in the visitor's browser: made-up data, nothing kept, nothing sent.
+   Words stay general on purpose ("job", "visit"). A customer names their own services in the real app. */
+"use strict";
+window.CBDemo = (() => {
+  const LABELS = window.CB_CONFIG.tools;
+  const esc = (text) => String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const money = (cents) => (cents < 0 ? "-" : "") + "$" + (Math.abs(cents) / 100).toLocaleString("en-US", { minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2 });
+  const upper = (text) => text[0].toUpperCase() + text.slice(1);
+  const a = (word) => (/^[aeiou]/i.test(word) ? "an " : "a ") + word;
+  const STAGES = ["New", "Contacted", "Booked", "Done"], STAGE_TONE = ["r", "y", "b", "g"];
+  const SLOTS = ["9:00 AM", "10:30 AM", "1:00 PM", "2:30 PM", "4:00 PM"];
+  const BUSINESS = "Riverside Services";
+  /* Eight weeks of made-up ad results: dollars spent and leads that came in. */
+  const ADS = { Meta: { spend: [140, 150, 145, 150, 155, 150, 150, 150], leads: [9, 11, 10, 12, 12, 13, 12, 14] }, Google: { spend: [95, 100, 100, 105, 100, 95, 100, 100], leads: [5, 4, 5, 4, 4, 3, 4, 3] } };
+  const sum = (list) => list.reduce((total, value) => total + value, 0);
+
+  /** The same estimate the app makes (src/lib/ad-estimates.ts): a range about 8 in 10 weeks should land in, never one number. */
+  function estimate(weekly) {
+    const spend = sum(ADS.Meta.spend) + sum(ADS.Google.spend), leads = sum(ADS.Meta.leads) + sum(ADS.Google.leads);
+    const highest = Math.max(...ADS.Meta.spend.map((value, index) => value + ADS.Google.spend[index]));
+    if (weekly > highest * 1.5) return null;
+    const expected = weekly / (spend / leads), spread = 1.2816 * Math.sqrt(expected + (expected * expected) / leads);
+    return [Math.max(0, Math.floor(expected - spread)), Math.ceil(expected + spread)];
+  }
+
+  function fresh(options) {
+    const word = options.word || "job", mobile = options.kind !== "stationary";
+    const services = [[`Small ${word}`, 6000], [`Standard ${word}`, 12000], [`Large ${word}`, 35000]];
+    const place = (street) => (mobile ? street : "");
+    const people = [{ name: "Taylor", hours: 31.5, rate: 1900, ok: false }, { name: "Morgan", hours: 24, rate: 2100, ok: true }];
+    if (options.size === "company") people.push({ name: "Riley", hours: 38, rate: 2000, ok: false }, { name: "Quinn", hours: 40, rate: 2300, ok: true });
+    return {
+      word, mobile, services, size: options.size || "crew", tools: options.tools, tab: "board", open: 1, service: 1,
+      leads: [
+        { id: 1, name: "Jordan Pratt", stage: 0, place: place("14 Elm Street"), thread: [["in", "Missed call, 7:52 AM"], ["out", `${BUSINESS}: sorry we missed your call. You can book a time with us here: riverside.example/book`, "Sent by itself"], ["in", "Thanks! Do you have anything this week?"]] },
+        { id: 2, name: "Sam Okafor", stage: 1, place: place("220 Lake Road"), thread: [["in", `Website form: How much is ${a(services[2][0].toLowerCase())}?`], ["out", "Usually around $350. I can take a look on Thursday."]] },
+        { id: 3, name: "Alex Rivera", stage: 2, place: place("8 Mill Lane"), thread: [["in", "See you at 10:30!"]] },
+      ],
+      visits: [{ slot: "10:30 AM", name: "Alex Rivera", what: services[1][0], who: "Taylor", place: place("8 Mill Lane") }],
+      invoices: [{ id: 101, name: "Casey Lind", cents: 12000, state: "Sent" }, { id: 100, name: "Robin Hale", cents: 35000, state: "Paid" }, { id: 99, name: "Drew Santos", cents: 28000, state: "Paid" }],
+      spent: [[mobile ? "Fuel" : "Utilities", 5200], ["Supplies", 6400]],
+      people, clocked: false, shift: 0, weekly: 250, ownRate: 30, adNote: "", fresh: "", forms: 0, tried: new Set(),
+    };
+  }
+
+  const tag = (text, tone) => `<span class="tag ${tone || ""}">${esc(text)}</span>`;
+  const row = (main, end) => `<li><span>${main}</span><span class="end">${end || ""}</span></li>`;
+  const pay = (person) => Math.round(person.hours * person.rate);
+  const has = (s, tool) => s.tools.includes(tool);
+  const totals = (s) => {
+    const income = sum(s.invoices.filter((item) => item.state === "Paid").map((item) => item.cents));
+    const ads = has(s, "adControl") ? 25000 : 0;
+    return { income, ads, costs: sum(s.spent.map((item) => item[1])) + ads };
+  };
+
+  const says = (s) => {
+    const range = estimate(s.weekly), daily = Math.floor(s.weekly / 7) * 100;
+    return `<p>${range ? `Expect <b>${range[0]} to ${range[1]} leads</b>. About 8 in 10 weeks should land in that range.` : "You've never spent this much in a week, so there's no honest estimate."}</p><p class="soft small">That's about ${money(daily)} a day. On a busy day it can reach ${money(daily * 2)}.</p>`;
+  };
+
+  const panes = {
+    board(s) {
+      const t = totals(s), newest = s.leads.filter((lead) => lead.stage === 0).length;
+      const cards = {
+        crm: [[["New", newest], ["In progress", s.leads.filter((lead) => lead.stage === 1 || lead.stage === 2).length]], s.leads.slice(0, 3).map((lead) => row(esc(lead.name), tag(STAGES[lead.stage], STAGE_TONE[lead.stage])))],
+        bookingEngine: [[[s.mobile ? "Stops today" : "Booked today", s.visits.length], ["Times still open", SLOTS.length - s.visits.length]], s.visits.slice(0, 3).map((visit) => row(`${visit.slot}, ${esc(visit.name)}`, tag(visit.what)))],
+        invoicingAndLedger: [[["Paid this month", money(t.income)], ["After expenses", money(t.income - t.costs)]], s.invoices.filter((item) => item.state === "Sent").map((item) => row(`${esc(item.name)}, ${money(item.cents)}`, tag("Waiting", "y")))],
+        staffManagement: [[["Clocked in now", 1 + Number(s.clocked)], ["Pay this week", money(sum(s.people.map(pay)))]], s.people.filter((person) => !person.ok).map((person) => row(`${person.name}, ${person.hours} hours`, tag("To approve", "y")))],
+        adControl: [[["Meta, per lead", money(1280)], ["Google, per lead", money(2484)]], [row("Meta", tag("Costs less", "g")), row("Google", tag("Costs more", "y"))]],
+        apiAccess: [[["From your website", 4 + s.forms], ["Forms connected", 1]], [row("riverside.example", tag("Working", "g"))]],
+      };
+      return `<div class="cards">${s.tools.map((key) => { const [figures, lines] = cards[key]; return `<button type="button" class="card press" data-act="tab" data-value="${key}" id="d-card-${key}"><span class="card-title">${LABELS[key]}</span><span class="nums">${figures.map(([k, n]) => `<span><span class="k">${k}</span><span class="n">${n}</span></span>`).join("")}</span><span class="lines">${lines.length ? lines.join("").replace(/<li>/g, '<span class="li">').replace(/<\/li>/g, "</span>") : '<span class="li soft">Nothing waiting for you.</span>'}</span></button>`; }).join("")}</div>`;
+    },
+    crm(s) {
+      const now = s.leads.find((lead) => lead.id === s.open) || s.leads[0];
+      return `<div class="cards"><div class="card"><h3>Your customers</h3><ul class="lines">${s.leads.map((lead) => row(`<button type="button" class="linkish" data-act="open" data-value="${lead.id}" id="d-open-${lead.id}">${esc(lead.name)}</button>${lead.place ? `<br><span class="soft small">${lead.place}</span>` : ""}`, tag(STAGES[lead.stage], STAGE_TONE[lead.stage]) + (lead.stage < 3 ? `<button type="button" class="btn line sm" data-act="advance" data-value="${lead.id}" id="d-adv-${lead.id}">Move to ${STAGES[lead.stage + 1].toLowerCase()}</button>` : ""))).join("")}</ul></div>
+<div class="card"><h3>${esc(now.name)}</h3><div class="thread">${now.thread.map(([side, text, note]) => `<div class="note-${side}">${note ? `<b>${note}</b>` : ""}${esc(text)}</div>`).join("")}</div>
+<form class="say" data-act="reply"><input id="d-reply" aria-label="Write a reply to ${esc(now.name)}" placeholder="Write a reply" maxlength="160" autocomplete="off"><button class="btn sm" type="submit">Send</button></form><p class="soft small">Pretend only. No text leaves this page.</p></div></div>`;
+    },
+    bookingEngine(s) {
+      const day = SLOTS.map((slot) => {
+        const visit = s.visits.find((item) => item.slot === slot);
+        if (!visit) return `<li><time>${slot}</time><span class="free">Open</span></li>`;
+        return `<li><time>${slot}</time><span class="slot${s.fresh === slot ? " new" : ""}">${esc(visit.name)}, ${visit.what.toLowerCase()}<small>${visit.place ? visit.place : `With ${visit.who}`}</small></span></li>${s.mobile ? '<li><span></span><span class="gap">30 minutes to get to the next one</span></li>' : ""}`;
+      }).join("");
+      return `<div class="cards"><div class="card"><h3>What your customer sees</h3><div class="field-row"><label for="d-service">What do you need?</label><select class="field" id="d-service" data-act="service">${s.services.map(([name, cents], index) => `<option value="${index}"${index === s.service ? " selected" : ""}>${name}, ${money(cents)}</option>`).join("")}</select></div>
+<p>Pick a time:</p><div class="slots">${SLOTS.map((slot, index) => { const taken = s.visits.some((item) => item.slot === slot); return `<button type="button" data-act="book" data-value="${slot}" id="d-slot-${index}"${taken ? " disabled" : ""}>${slot}</button>`; }).join("")}</div>
+<p class="say-ok" role="status">${s.fresh ? `Booked for ${s.fresh}. A confirmation goes out by itself.` : ""}</p></div>
+<div class="card"><h3>What you see</h3><ul class="agenda">${day}</ul></div></div>`;
+    },
+    invoicingAndLedger(s) {
+      const t = totals(s), items = [...s.spent.map(([name, cents]) => [name, cents, ""]), ...(t.ads ? [["Ads", t.ads, "y"]] : [])];
+      const most = Math.max(t.income, 1);
+      return `<div class="cards"><div class="card"><h3>Invoices</h3><ul class="lines">${s.invoices.map((item) => row(`<b>${esc(item.name)}</b>, ${money(item.cents)}`, tag(item.state === "Sent" ? "Waiting" : "Paid", item.state === "Sent" ? "y" : "g") + (item.state === "Sent" ? `<button type="button" class="btn line sm" data-act="paid" data-value="${item.id}" id="d-paid-${item.id}">Customer pays</button>` : ""))).join("")}</ul><button type="button" class="btn sm" data-act="invoice" id="d-invoice">Send a new invoice</button></div>
+<div class="card"><h3>This month</h3><div class="bars"><div class="bar"><span>Paid to you</span><i class="g" data-w="${(t.income / most) * 100}"></i><b>${money(t.income)}</b></div>${items.map(([name, cents, tone]) => `<div class="bar"><span>${name}</span><i class="${tone || "r"}" data-w="${(cents / most) * 100}"></i><b>${money(cents)}</b></div>`).join("")}</div><p class="total"><span>What's left</span><span>${money(t.income - t.costs)}</span></p><button type="button" class="btn line sm" data-act="expense" id="d-expense">Add a $45 expense</button>${t.ads ? '<p class="soft small">Ad spend is written in every Sunday.</p>' : ""}</div></div>`;
+    },
+    staffManagement(s) {
+      const me = s.people[0];
+      return `<div class="cards"><div class="card"><h3>Hours to approve</h3><ul class="lines">${s.people.map((person, index) => row(`<b>${person.name}</b><br><span class="soft small">${person.hours} hours at ${money(person.rate)}, ${money(pay(person))} before tax</span>`, person.ok ? tag("Approved", "g") : `<button type="button" class="btn sm" data-act="approve" data-value="${index}" id="d-ok-${index}">Approve</button>`)).join("")}</ul><p class="soft small">Approved hours go to your payroll provider as a file. The app never moves wages.</p></div>
+<div class="card"><h3>What Taylor sees</h3><div class="phone"><p><b>${s.clocked ? "You're clocked in" : "Ready to start?"}</b></p><button type="button" class="btn${s.clocked ? " line" : ""}" data-act="clock" id="d-clock">${s.clocked ? "Clock out" : "Clock in"}</button><p class="small"><b>Next shifts</b><br>Wednesday, 8 AM to 4 PM<br>Thursday, 8 AM to noon</p><p class="small"><b>This week</b><br>${me.hours} hours, ${money(pay(me))} before tax</p></div></div></div>`;
+    },
+    adControl(s) {
+      const cost = (name) => Math.round((sum(ADS[name].spend) / sum(ADS[name].leads)) * 100);
+      return `<div class="cards"><div class="card"><h3>What one lead cost you</h3><div class="bars"><div class="bar"><span>Meta</span><i data-w="${(cost("Meta") / cost("Google")) * 100}"></i><b>${money(cost("Meta"))}</b></div><div class="bar"><span>Google</span><i class="r" data-w="100"></i><b>${money(cost("Google"))}</b></div></div><p class="soft small">From the last 8 weeks: ${sum(ADS.Meta.leads)} leads from Meta, ${sum(ADS.Google.leads)} from Google.</p></div>
+<div class="card"><h3>Next week's budget</h3><label for="d-budget"><b class="price" id="d-price">${money(s.weekly * 100)}</b> a week</label><input type="range" id="d-budget" data-act="budget" min="50" max="600" step="10" value="${s.weekly}">
+<div class="stack" id="d-says">${says(s)}</div>
+<button type="button" class="btn sm" data-act="setbudget" id="d-set">Use this budget</button><p class="say-ok" role="status">${s.adNote}</p></div></div>`;
+    },
+    apiAccess(s) {
+      return `<div class="cards"><div class="card"><h3>Your own website</h3><form class="stack" data-act="form"><div class="field-row"><label for="d-form-name">Name</label><input class="field" id="d-form-name" maxlength="40" value="Avery Quinn" autocomplete="off"></div><div class="field-row"><label for="d-form-text">Message</label><input class="field" id="d-form-text" maxlength="120" value="Could you call me back about ${a(s.word)} next week?" autocomplete="off"></div><button class="btn sm" type="submit">Send the form</button></form></div>
+<div class="card"><h3>New on your board</h3>${s.forms ? `<ul class="lines">${s.leads.filter((lead) => lead.form).map((lead) => row(`<b>${esc(lead.name)}</b><br><span class="soft small">${esc(lead.thread[0][1])}</span>`, tag("New", "r"))).join("")}</ul><p class="say-ok" role="status">It got an automatic first reply too.</p>` : '<p class="soft">Send the form and watch this side.</p>'}</div></div>`;
+    },
+  };
+
+  const TASKS = { crm: "Answer Jordan, who called while you were busy", bookingEngine: "Book a time the way a customer would", invoicingAndLedger: "Let Casey pay an invoice and watch what's left", staffManagement: "Approve Taylor's hours", adControl: "Try a different ad budget", apiAccess: "Send a message from your own website" };
+
+  /** One press or change. Returns false when nothing has to be redrawn. */
+  function act(s, name, value, element) {
+    const lead = s.leads.find((item) => item.id === Number(value));
+    if (name !== "book") s.fresh = "";
+    if (name === "tab") s.tab = value;
+    else if (name === "open") s.open = lead.id;
+    else if (name === "advance") { lead.stage += 1; s.open = lead.id; }
+    else if (name === "reply") {
+      const text = element.querySelector("input").value.trim();
+      if (!text) return false;
+      const now = s.leads.find((item) => item.id === s.open);
+      now.thread.push(["out", text]); if (now.stage === 0) now.stage = 1; s.tried.add("crm");
+    }
+    else if (name === "service") s.service = Number(element.value);
+    else if (name === "book") {
+      if (s.visits.some((visit) => visit.slot === value)) return false;
+      s.visits.push({ slot: value, name: "You", what: s.services[s.service][0], who: s.visits.length % 2 ? "Morgan" : "Taylor", place: s.mobile ? "Your address" : "" });
+      s.fresh = value; s.tried.add("bookingEngine");
+    }
+    else if (name === "paid") { s.invoices.find((item) => item.id === Number(value)).state = "Paid"; s.tried.add("invoicingAndLedger"); }
+    else if (name === "invoice") s.invoices.unshift({ id: 101 + s.invoices.length, name: ["Jordan Pratt", "Sam Okafor", "Alex Rivera"][s.invoices.length % 3], cents: s.services[1][1], state: "Sent" });
+    else if (name === "expense") { const same = s.spent.find((item) => item[0] === "Equipment"); if (same) same[1] += 4500; else s.spent.push(["Equipment", 4500]); }
+    else if (name === "approve") { s.people[Number(value)].ok = true; s.tried.add("staffManagement"); }
+    else if (name === "clock") { s.clocked = !s.clocked; if (!s.clocked) { s.people[0].hours += 0.5; s.people[0].ok = false; } }
+    else if (name === "budget") { s.weekly = Number(element.value); s.adNote = ""; s.tried.add("adControl"); }
+    else if (name === "setbudget") s.adNote = "Planned. In the real app this waits for your yes, and for Google and Meta to have approved the connection.";
+    else if (name === "form") {
+      const who = element.querySelector("#d-form-name").value.trim() || "Website visitor", text = element.querySelector("#d-form-text").value.trim() || "Please call me back.";
+      s.forms += 1; s.leads.unshift({ id: 200 + s.forms, name: who, stage: 0, place: "", form: true, thread: [["in", "Website form: " + text], ["out", `Thanks for reaching out to ${BUSINESS}. Pick a time that suits you here: riverside.example/book`, "Sent by itself"]] });
+      s.tried.add("apiAccess");
+    }
+    return true;
+  }
+
+  /** Redraws the box and puts the keyboard focus back where it was. */
+  function paint(box, html) {
+    const id = box.contains(document.activeElement) ? document.activeElement.id : "";
+    const strip = box.querySelector(".tabs"), left = strip ? strip.scrollLeft : 0;
+    box.innerHTML = html;
+    box.querySelectorAll("[data-w]").forEach((bar) => { bar.style.width = Math.max(2, Math.min(100, Number(bar.dataset.w))) + "%"; });
+    const next = box.querySelector(".tabs"); if (next) next.scrollLeft = left;
+    if (id) { const back = document.getElementById(id); if (back && !back.disabled) back.focus({ preventScroll: true }); else { const pane = box.querySelector(".pane,.card"); if (pane) { pane.tabIndex = -1; pane.focus({ preventScroll: true }); } } }
+  }
+  function listen(box, state, draw) {
+    box.onclick = (event) => { const el = event.target.closest("button[data-act]"); if (el && act(state(), el.dataset.act, el.dataset.value, el)) draw(el.dataset.act); };
+    box.onsubmit = (event) => { event.preventDefault(); if (act(state(), event.target.dataset.act, "", event.target)) draw("submit"); };
+    box.onchange = (event) => { const el = event.target; if (el.matches("select[data-act],input[type=range][data-act]") && act(state(), el.dataset.act, el.value, el)) draw("change"); };
+    /* While the slider is being dragged only the words beside it change. Redrawing it would drop it from the finger. */
+    box.oninput = (event) => { const el = event.target; if (!el.matches("input[type=range][data-act]")) return; act(state(), el.dataset.act, el.value, el); box.querySelector("#d-price").textContent = money(state().weekly * 100); box.querySelector("#d-says").innerHTML = says(state()); };
+  }
+
+  /** The whole board, set up from the survey's answers. */
+  function mount(box, tryBox, options) {
+    const s = fresh(options);
+    const tasks = [...new Set([options.need, ...options.tools])].filter((key) => options.tools.includes(key)).slice(0, 3);
+    if (options.need && options.tools.includes(options.need)) s.tab = options.need;
+    const draw = () => {
+      paint(box, `<div class="demo"><div class="demo-top"><span>${BUSINESS}</span><span>Demo with made-up data</span></div><div class="tabs" role="tablist" aria-label="Tools"><button type="button" role="tab" id="d-tab-board" data-act="tab" data-value="board" aria-selected="${s.tab === "board"}">The board</button>${s.tools.map((key) => `<button type="button" role="tab" id="d-tab-${key}" data-act="tab" data-value="${key}" aria-selected="${s.tab === key}">${LABELS[key]}</button>`).join("")}</div><div class="pane" role="tabpanel">${panes[s.tab](s)}</div></div>`);
+      const strip = box.querySelector(".tabs"), chosen = strip.querySelector("[aria-selected=true]");
+      if (chosen.offsetLeft < strip.scrollLeft || chosen.offsetLeft + chosen.offsetWidth > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = chosen.offsetLeft - 12;
+      const done = tasks.every((key) => s.tried.has(key));
+      tryBox.innerHTML = `<p><b>${done ? "That's the heart of it. Look around as long as you like." : "Three things to try"}</b></p><ol>${tasks.map((key) => `<li class="${s.tried.has(key) ? "done" : ""}"><button type="button" data-go="${key}">${TASKS[key]}</button></li>`).join("")}</ol>`.replace("Three things", ["", "One thing", "Two things", "Three things"][tasks.length]);
+    };
+    tryBox.onclick = (event) => { const el = event.target.closest("[data-go]"); if (el) { s.tab = el.dataset.go; draw(); const tab = document.getElementById("d-tab-" + s.tab); tab.focus({ preventScroll: true }); if (box.scrollIntoView) box.scrollIntoView({ block: "nearest" }); } };
+    listen(box, () => s, draw);
+    draw();
+    return s;
+  }
+  /** One tool on its own, for the showroom. */
+  function single(box, tool, options) {
+    const s = fresh({ ...options, tools: [tool] });
+    const draw = () => paint(box, panes[tool](s));
+    listen(box, () => s, draw);
+    draw();
+    return s;
+  }
+
+  /** The front page's board: one day in five moments. */
+  function day(box, { kind, step, moved }) {
+    const mobile = kind === "mobile", word = mobile ? "job" : "appointment";
+    const text = (side, words, note) => `<div class="note-${side}">${note ? `<b>${note}</b>` : ""}${words}</div>`;
+    const moments = [
+      ["7:52", "7:52 AM: a call you couldn't take", `<p>${mobile ? "You're already driving" : "Someone's already at the counter"}. Jordan's call rings out, lands on the board and gets an answer anyway.</p>` + text("in", "Missed call from Jordan Pratt") + text("out", `${BUSINESS}: sorry we missed your call. You can book a time with us here.`, "Sent by itself"), [1, 2, 28000, 11600]],
+      ["8:05", "8:05 AM: Jordan books in", `<p>${mobile ? "The page only offers times that leave you room to get there." : "The page only offers times when one of your people is free."}</p>` + text("in", `Jordan Pratt picked 1:00 PM${mobile ? ", 14 Elm Street" : ", with Taylor"}`) + text("out", "You're booked for 1:00 PM today.", "Confirmation, sent by itself"), [0, 3, 28000, 11600]],
+      ["1:00", `1:00 PM: the ${word}`, `<p>${mobile ? "Name, address and what was asked for are on your phone. Taylor clocks in from the driveway." : "Taylor is clocked in and knows who's coming and what for. The next customer can already see that 1:00 is gone."}</p>` + text("in", mobile ? "Jordan Pratt, 14 Elm Street, standard job" : "Jordan Pratt, standard appointment, with Taylor"), [0, 3, 28000, 11600]],
+      ["2:40", "2:40 PM: paid before you've packed up", `<p>You send the invoice from your phone. Jordan pays by card, straight into your own Stripe account.</p>` + text("out", "Invoice for $120.00, with a link to pay") + text("in", "Paid $120.00"), [0, 3, 40000, 11600]],
+      ["6:00", "6:00 PM: nothing left to type up", `<p>${mobile ? "Fuel and supplies" : "Supplies"} go in, and the board shows what the day left you. Taylor's hours wait for your OK at the end of the week.</p>` + text("in", `${mobile ? "Fuel and supplies" : "Supplies"}, $62.00`), [0, 3, 40000, 17800]],
+    ];
+    const names = ["Waiting for a reply", mobile ? "Stops today" : "Booked today", "Paid this week", "Spent this week"];
+    const show = (figures) => [figures[0], figures[1], money(figures[2]), money(figures[3])];
+    const now = moments[step], before = show(moments[Math.max(0, step - 1)][3]), values = show(now[3]);
+    box.querySelector(".hours").innerHTML = moments.map((moment, index) => `<button type="button" role="tab" data-step="${index}" id="h-${index}" aria-selected="${index === step}" tabindex="${index === step ? 0 : -1}">${moment[0]}</button>`).join("");
+    box.querySelector(".scene").innerHTML = `<h3>${now[1]}</h3>${now[2]}`;
+    box.querySelector(".figures").innerHTML = names.map((name, index) => `<div><dt>${name}</dt><dd${moved && step > 0 && before[index] !== values[index] ? ' class="changed"' : ""}>${values[index]}</dd></div>`).join("");
+  }
+  return { mount, single, day, estimate };
+})();
+
+</script>
+<script>
+/* Everything the pages do, apart from the demo itself (demo.js). No libraries, no network calls, no cookies. */
+"use strict";
+window.CB = (() => {
+  const config = window.CB_CONFIG;
+  const TOOL_KEYS = Object.keys(config.tools);
+  const pick = (value, allowed, fallback) => (allowed.includes(value) ? value : fallback);
+  const money = (dollars) => "$" + Number(dollars).toLocaleString("en-US");
+  const months = config.prepaidMonths === 1 ? "month" : config.prepaidMonths + " months";
+
+  /* The visitor's choices travel in the address: nothing is stored. Everything read back is checked against a list. */
+  function choices(search) {
+    const query = new URLSearchParams(search);
+    const plan = pick(query.get("plan"), config.plans.map((row) => row.key), "");
+    const asked = query.getAll("m").flatMap((part) => part.split(",")).filter((key) => TOOL_KEYS.includes(key));
+    return {
+      plan, m: TOOL_KEYS.filter((key) => asked.includes(key)),
+      kind: pick(query.get("kind"), ["mobile", "stationary"], ""), size: pick(query.get("size"), ["solo", "crew", "company"], ""),
+      need: pick(query.get("need"), TOOL_KEYS, ""), word: pick(query.get("word"), ["job", "appointment", "visit", "project"], ""),
+    };
+  }
+  function address(page, now) {
+    const query = new URLSearchParams();
+    for (const key of ["plan", "kind", "size", "need", "word"]) if (now[key]) query.set(key, now[key]);
+    if (now.plan === "custom" && now.m.length) query.set("m", now.m.join(","));
+    const text = query.toString();
+    return page + (text ? "?" + text : "");
+  }
+  function offer(now) {
+    const plan = config.plans.find((row) => row.key === now.plan) || config.plans[1];
+    const tools = plan.key === "custom" ? (now.m.length ? now.m : ["crm"]) : plan.tools;
+    const monthly = plan.monthly + (plan.key === "custom" ? tools.reduce((sum, key) => sum + config.toolPrices[key], 0) : 0);
+    return { plan, tools, monthly, today: monthly * config.prepaidMonths };
+  }
+  const seats = { solo: 1, crew: 2, company: 6 };
+  /** The cheapest package with room for their people and every tool in use now. Null when the current one is fine. */
+  function betterFit(now) {
+    const current = offer(now);
+    if (current.plan.people >= (seats[now.size] || 1)) return null;
+    return config.plans.find((plan) => plan.key !== "custom" && plan.people >= seats[now.size] && current.tools.every((key) => plan.tools.includes(key))) || null;
+  }
+  function firstMonthlyCharge(from) {
+    const day = from.getDate(), date = new Date(from.getFullYear(), from.getMonth() + config.prepaidMonths, 1);
+    date.setDate(Math.min(day, new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate()));
+    return date.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+  }
+
+  const pages = {
+    any(root, now) {
+      const menu = document.querySelector(".menu"), nav = document.getElementById("nav");
+      if (menu && !menu.dataset.ready) {
+        menu.dataset.ready = "1";
+        menu.addEventListener("click", () => { const open = nav.classList.toggle("open"); menu.setAttribute("aria-expanded", String(open)); });
+        document.addEventListener("keydown", (event) => { if (event.key === "Escape" && nav.classList.contains("open")) { nav.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); menu.focus(); } });
+      }
+      carry(root, now);
+    },
+    index(root, now) {
+      let kind = now.kind || "mobile", step = 0;
+      const day = root.querySelector("#day");
+      const draw = (moved) => {
+        window.CBDemo.day(day, { kind, step, moved });
+        root.querySelectorAll("[data-side]").forEach((side) => side.classList.toggle("off", side.dataset.side !== kind));
+      };
+      kindButtons(root, kind, (next) => { kind = now.kind = next; draw(false); carry(root, now); });
+      day.addEventListener("click", (event) => { const button = event.target.closest("[data-step]"); if (button) { step = Number(button.dataset.step); draw(true); day.querySelector(`[data-step="${step}"]`).focus(); } });
+      day.addEventListener("keydown", (event) => {
+        if (!event.target.closest("[data-step]") || !["ArrowRight", "ArrowLeft"].includes(event.key)) return;
+        event.preventDefault(); step = (step + (event.key === "ArrowRight" ? 1 : 4)) % 5; draw(true); day.querySelector(`[data-step="${step}"]`).focus();
+      });
+      draw(false);
+    },
+    showroom(root, now) {
+      let kind = now.kind || "mobile";
+      const draw = () => root.querySelectorAll("[data-tool]").forEach((stage) => window.CBDemo.single(stage, stage.dataset.tool, { kind, word: kind === "mobile" ? "job" : "appointment" }));
+      kindButtons(root, kind, (next) => { kind = now.kind = next; draw(); carry(root, now); });
+      draw();
+    },
+    "get-started"(root) {
+      const form = root.querySelector("#build");
+      const update = () => {
+        const m = [...form.querySelectorAll("[name=m]:checked")].map((box) => box.value);
+        const now = offer({ plan: "custom", m: m.length ? m : ["crm"] });
+        const total = m.length ? now.monthly : now.plan.monthly;
+        form.querySelector("#b-month").textContent = money(total);
+        form.querySelector("#b-today").textContent = money(total * config.prepaidMonths) + " today for the first " + months;
+        const cheaper = config.plans.find((plan) => plan.key !== "custom" && plan.monthly <= total && plan.people >= now.plan.people && m.length && m.every((key) => plan.tools.includes(key)));
+        form.querySelector("#b-hint").textContent = !m.length ? "Tick at least one tool." : cheaper ? `${cheaper.name} has all of these for ${money(cheaper.monthly)} a month, so it's the better deal.` : "";
+        form.querySelector("button").disabled = !m.length;
+      };
+      form.addEventListener("change", update);
+      form.addEventListener("submit", (event) => { event.preventDefault(); go(address("survey.html", { ...choices(location.search), ...here.now, plan: "custom", m: [...form.querySelectorAll("[name=m]:checked")].map((box) => box.value) })); });
+      update();
+    },
+    survey(root, now) {
+      const chosen = offer(now), form = root.querySelector("#survey");
+      root.querySelector("#chosen").textContent = now.plan ? `Your plan: ${chosen.plan.name}.` : "You haven't picked a plan yet, so the demo will show Crew.";
+      form.querySelector("#f-plan").value = chosen.plan.key;
+      form.querySelector("#f-m").value = now.m.join(",");
+      for (const key of ["kind", "size", "need", "word"]) if (now[key]) { const input = form.querySelector(`[name=${key}][value=${now[key]}]`); if (input) input.checked = true; }
+      let worded = Boolean(now.word);
+      form.addEventListener("change", (event) => {
+        if (event.target.name === "word") worded = true;
+        if (event.target.name === "kind" && !worded) form.querySelector(event.target.value === "mobile" ? "#w-job" : "#w-app").checked = true;
+      });
+      if (!worded && now.kind === "stationary") form.querySelector("#w-app").checked = true;
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const value = (key) => form.querySelector(`[name=${key}]:checked`).value;
+        go(address("demo.html", { plan: chosen.plan.key, m: now.m, kind: value("kind"), size: value("size"), need: value("need"), word: value("word") }));
+      });
+    },
+    demo(root, now) {
+      if (!now.plan) now.plan = "crew";
+      const mine = offer(now);
+      const kind = now.kind || "mobile", word = now.word || (kind === "mobile" ? "job" : "appointment");
+      window.CBDemo.mount(root.querySelector("#demo"), root.querySelector("#try"), { kind, word, size: now.size || "crew", need: now.need, tools: mine.tools });
+      const missing = now.need && !mine.tools.includes(now.need) ? config.tools[now.need] : "";
+      if (missing) root.querySelector("#demo-intro").textContent += ` You asked about ${missing}, which isn't in ${mine.plan.name}.`;
+      const fit = root.querySelector("#fit"), bigger = betterFit(now);
+      const withNeed = missing ? config.plans.find((plan) => plan.key !== "custom" && plan.tools.includes(now.need) && plan.people >= (seats[now.size] || 1)) : null;
+      const other = withNeed || bigger;
+      fit.innerHTML = `<h2>If this fits</h2><p></p><p class="soft"></p><div class="row"><a class="btn wide">Go to checkout</a><a class="btn line wide">Compare plans</a></div>`;
+      const [first, second] = fit.querySelectorAll("p"), links = fit.querySelectorAll("a");
+      first.textContent = `You've been using ${mine.plan.name}: ${money(mine.monthly)} a month, with ${money(mine.today)} today for the first ${months}.`;
+      second.textContent = other ? `${other.name}, at ${money(other.monthly)} a month, ${withNeed ? "adds " + config.tools[now.need] + " and covers" : "covers"} up to ${other.people} people.` : "There's no rush. This page's address holds your answers, so you can bookmark it and come back.";
+      links[0].href = address("checkout.html", now); links[1].href = address("get-started.html", now);
+      if (other) { const swap = document.createElement("a"); swap.className = "btn line wide"; swap.href = address("demo.html", { ...now, plan: other.key, m: [] }); swap.textContent = `Try ${other.name}`; links[0].after(swap); }
+    },
+    checkout(root, now) {
+      if (!now.plan) now.plan = "crew";
+      const at = (id) => root.querySelector("#" + id);
+      const select = at("c-plan"), boxes = [...root.querySelectorAll("[name=ct]")];
+      const draw = () => {
+        const mine = offer(now);
+        select.value = mine.plan.key;
+        at("c-tools").hidden = mine.plan.key !== "custom";
+        boxes.forEach((box) => { box.checked = mine.tools.includes(box.value); });
+        at("c-includes").innerHTML = `<p><b>What you get</b></p><ul class="plain">${mine.tools.map((key) => `<li>${config.tools[key]}</li>`).join("")}<li>${mine.plan.people === 1 ? "One person" : "Up to " + mine.plan.people + " people"}</li><li>${mine.plan.texts.toLocaleString("en-US")} texts a month, once the phone carriers approve your business</li></ul>`;
+        at("c-today").textContent = money(mine.today);
+        at("c-month").textContent = money(mine.monthly);
+        at("c-from").textContent = `From ${firstMonthlyCharge(new Date())}, each month`;
+        at("c-note").innerHTML = "";
+        /* When payments are on, the platform's own /buy page takes over: business name, email, agreement, then Stripe. */
+        at("c-pay").innerHTML = config.checkoutLive
+          ? `<a class="btn wide" href="${config.appUrl}/buy?plan=${mine.plan.key}&amp;m=${mine.tools.join(",")}">Continue to secure payment</a>`
+          : `<button class="btn wide" type="button" id="c-go">Continue to secure payment</button>`;
+        const button = root.querySelector("#c-go");
+        if (button) button.addEventListener("click", () => { at("c-note").innerHTML = `<div class="notice"><p><b>We aren't taking payments yet.</b></p><p>Nothing was charged and nothing was sent. This page's address holds your plan, so you can bookmark it and pick up here.</p></div>`; });
+      };
+      const keep = () => { if (here.replace) here.replace(address("checkout.html", now)); draw(); };
+      select.addEventListener("change", () => { const before = offer(now).tools; now.plan = select.value; if (now.plan === "custom" && !now.m.length) now.m = before; keep(); });
+      boxes.forEach((box) => box.addEventListener("change", () => {
+        const left = boxes.filter((row) => row.checked).map((row) => row.value);
+        if (!left.length) { box.checked = true; return; }
+        now.m = left; keep(); root.querySelector("#" + box.id).focus();
+      }));
+      draw();
+    },
+    security(root) {
+      const locks = [...root.querySelectorAll(".lock")], result = root.querySelector("#break-result");
+      const clear = () => { locks.forEach((lock) => lock.removeAttribute("data-state")); result.textContent = ""; };
+      root.querySelector("#locks").addEventListener("change", clear);
+      root.querySelector("#break-in").addEventListener("click", () => {
+        clear();
+        const working = locks.map((lock) => lock.querySelector("input").checked);
+        const held = working.indexOf(true);
+        locks.forEach((lock, index) => { if (held === -1 || index < held) lock.dataset.state = "open"; else if (index === held) lock.dataset.state = "held"; });
+        result.textContent = held === 0 ? "Refused. The first lock already said no."
+          : held > 0 ? `Refused. ${held === 1 ? "The first lock was broken, so the second" : "Two locks were broken, so the third"} one stopped it.`
+          : "All three were switched off at once, so it would have got through. That takes three separate mistakes, and the break-in test runs before every version to catch even one.";
+      });
+    },
+  };
+
+  function kindButtons(root, kind, changed) {
+    const buttons = [...root.querySelectorAll("[data-kind]")];
+    const show = (now) => buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.kind === now)));
+    buttons.forEach((button) => button.addEventListener("click", () => { show(button.dataset.kind); changed(button.dataset.kind); }));
+    show(kind);
+  }
+  /** Links marked data-carry take the choices made so far along. A plan named in the link itself wins. */
+  function carry(root, now) {
+    root.querySelectorAll("a[data-carry]").forEach((link) => {
+      const [page, query = ""] = link.getAttribute("href").split("?");
+      const own = choices(query), next = { ...now };
+      for (const key of ["plan", "kind", "size", "need", "word"]) if (own[key] && (key === "plan" || !next[key])) next[key] = own[key];
+      link.setAttribute("href", address(page, next));
+    });
+  }
+
+  const here = { now: {}, go: (url) => { location.href = url; }, replace: (url) => { try { history.replaceState(null, "", url); } catch { /* opened from a folder: the choice still holds on this page */ } } };
+  const go = (url) => here.go(url);
+  function start(root, page, search) {
+    const now = here.now = choices(search);
+    if (pages[page]) pages[page](root, now);
+    pages.any(root, now);
+  }
+  return { start, here, choices, address, offer, betterFit, firstMonthlyCharge };
+})();
+if (document.body.dataset.page) window.CB.start(document.getElementById("main"), document.body.dataset.page, location.search);
+
+</script>
+</body>
+</html>
